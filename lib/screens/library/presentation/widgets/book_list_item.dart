@@ -60,11 +60,11 @@ class BookListItem extends StatelessWidget {
                         style: const TextStyle(
                           color: Color(0xFFF5E7F4),
                           fontSize: 15,
+                          height: 1.05,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
-                    // const SizedBox(width: 4),
                     _buildMoreButton(),
                   ],
                 ),
@@ -228,9 +228,14 @@ class BookListItem extends StatelessWidget {
       onPressed: () {
         // We'll implement the book menu next.
       },
+      style: IconButton.styleFrom(
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        minimumSize: const Size(24, 24),
+        padding: EdgeInsets.zero,
+      ),
       constraints: const BoxConstraints(
-        minWidth: 28,
-        minHeight: 28,
+        minWidth: 24,
+        minHeight: 24,
       ),
       padding: EdgeInsets.zero,
       icon: const Icon(
