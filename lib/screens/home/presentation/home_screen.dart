@@ -56,7 +56,6 @@ class HomeScreen extends StatelessWidget {
                           if (hasBooks) ...[
                             const AppSearchBar(
                               hintText: 'Search novels, authors, or sources...',
-                              showFilter: false,
                             ),
                             const ContinueReadingSection(),
                             const RecentUpdatesSection(),

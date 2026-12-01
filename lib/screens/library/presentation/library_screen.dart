@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:novel_reader/screens/library/presentation/widgets/all_books_section.dart';
-
-import 'widgets/library_header.dart';
-import '../../../shared/widgets/app_search_bar.dart';
-import '../../../shared/widgets/bottom_navigation.dart';
+import 'package:novel_reader/shared/widgets/screen_header.dart';
+// import 'widgets/library_header.dart';
+// import '../../../shared/widgets/app_search_bar.dart';
+// import '../../../shared/widgets/bottom_navigation.dart';
 import 'widgets/library_actions.dart';
-import 'widgets/library_filter_tabs.dart';
 
 class LibraryScreen extends StatelessWidget {
   const LibraryScreen({super.key});
@@ -27,9 +26,10 @@ class LibraryScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const LibraryHeader(),
+            // const LibraryHeader(),
+            const ScreenHeader(title: 'Library', subtitle: 'Your personal collection of stories.'),
             const SizedBox(
-              height: 8,
+              height: 10,
             ),
             LibraryActions(onAddTap: () => _handleAppTap(context)),
             const SizedBox(

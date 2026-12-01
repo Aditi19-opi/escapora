@@ -16,7 +16,6 @@ class LibraryActions extends StatelessWidget {
           Expanded(
               child: AppSearchBar(
             hintText: 'Search in your library...',
-            showFilter: false,
             horizontalPadding: 0,
             verticalPadding: 0,
           )),

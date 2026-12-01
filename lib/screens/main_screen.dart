@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:novel_reader/screens/source/presentation/source_screen.dart';
 
 import 'home/presentation/home_screen.dart';
 import 'library/presentation/library_screen.dart';
@@ -20,7 +21,7 @@ class _MainScreenState extends State<MainScreen> {
   final List<Widget> screens = const [
     HomeScreen(),
     LibraryScreen(),
-    Center(child: Text('Sources')),
+    SourceScreen(),
     Center(child: Text('Stats')),
   ];
 

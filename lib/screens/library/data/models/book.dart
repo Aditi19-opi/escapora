@@ -10,12 +10,9 @@ class Book {
   final String title;
   final String author;
   final String? coverUrl;
-
   final BookStatus status;
-
   final int currentChapter;
   final int totalChapters;
-
   final DateTime addedAt;
   final DateTime? lastReadAt;
 

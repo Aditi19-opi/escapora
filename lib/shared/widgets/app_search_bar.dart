@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:novel_reader/screens/home/presentation/home_screen.dart';
+// import 'package:novel_reader/screens/home/presentation/home_screen.dart';
 
 class AppSearchBar extends StatelessWidget {
   final String hintText;
-  final bool showFilter;
-  final VoidCallback? onFilterTap;
 
   final double horizontalPadding;
   final double verticalPadding;
@@ -12,8 +10,6 @@ class AppSearchBar extends StatelessWidget {
   const AppSearchBar({
     super.key,
     required this.hintText,
-    this.showFilter = false,
-    this.onFilterTap,
      this.horizontalPadding = 16,
     this.verticalPadding = 10,
   });
@@ -32,7 +28,7 @@ class AppSearchBar extends StatelessWidget {
           borderRadius: BorderRadius.circular(30),
           border: Border.all(
             color: const Color(0xFF77467D),
-            width: 1,
+            
           ),
         ),
         child: TextField(
@@ -51,16 +47,6 @@ class AppSearchBar extends StatelessWidget {
               color: Color(0xFFE6C1EA),
               size: 22,
             ),
-            suffixIcon: showFilter
-                ? IconButton(
-                    onPressed: onFilterTap,
-                    icon: const Icon(
-                      Icons.tune,
-                      color: Color(0xFFE6C1EA),
-                      size: 22,
-                    ),
-                  )
-                : null,
             border: InputBorder.none,
             contentPadding: const EdgeInsets.symmetric(
               vertical: 14,

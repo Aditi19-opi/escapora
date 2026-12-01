@@ -239,9 +239,9 @@ class BookListItem extends StatelessWidget {
       ),
       padding: EdgeInsets.zero,
       icon: const Icon(
-        Icons.more_vert_rounded,
+        Icons.arrow_forward_ios_rounded,
         color: Color(0xFFBBA3C3),
-        size: 20,
+        size: 12,
       ),
     );
   }
