@@ -51,13 +51,11 @@ class BottomNavigation extends StatelessWidget {
             child: Container(
               height: 60,
               decoration: BoxDecoration(
-                color: const Color(0xDD100817),
+                color: const Color(0xE809090D),
                 borderRadius: BorderRadius.circular(28),
-                border: const Border(
-                  top: BorderSide(
-                    color: Color.fromARGB(255, 63, 35, 67),
-                    width: 0.8,
-                  ),
+                border: Border.all(
+                  color: const Color(0xFF22222B),
+                  width: 0.8,
                 ),
               ),
               child: LayoutBuilder(
@@ -83,24 +81,25 @@ class BottomNavigation extends StatelessWidget {
                         height: indicatorHeight,
                         child: Container(
                           decoration: BoxDecoration(
-                            color: const Color(0xFF48234F),
+                            color: const Color(0xFF261730),
                             borderRadius: BorderRadius.circular(18),
                             border: Border.all(
-                              color: const Color(0xFF784781).withOpacity(0.65),
+                              color: const Color(0xFF673E7A)
+                                  .withValues(alpha: 0.65),
                               width: 0.7,
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color:
-                                    const Color(0xFFD75BEF).withOpacity(0.25),
-                                blurRadius: 20,
+                                color: const Color(0xFFD075E2)
+                                    .withValues(alpha: 0.16),
+                                blurRadius: 16,
                                 spreadRadius: 1,
                               ),
                               BoxShadow(
-                                color:
-                                    const Color(0xFFD75BEF).withOpacity(0.12),
-                                blurRadius: 35,
-                                spreadRadius: 3,
+                                color: const Color(0xFFD075E2)
+                                    .withValues(alpha: 0.08),
+                                blurRadius: 28,
+                                spreadRadius: 2,
                               ),
                             ],
                           ),
@@ -143,8 +142,8 @@ class BottomNavigation extends StatelessWidget {
                                           ),
                                           size: 24,
                                           color: isSelected
-                                              ? const Color(0xFFFFB8FF)
-                                              : const Color(0xFFC7AFCB),
+                                              ? const Color(0xFFEBB4F8)
+                                              : const Color(0xFF8E8E99),
                                         ),
                                       ),
                                       const SizedBox(height: 3),
@@ -159,8 +158,8 @@ class BottomNavigation extends StatelessWidget {
                                               ? FontWeight.w600
                                               : FontWeight.normal,
                                           color: isSelected
-                                              ? const Color(0xFFFFB8FF)
-                                              : const Color(0xFFC7AFCB),
+                                              ? const Color(0xFFEBB4F8)
+                                              : const Color(0xFF8E8E99),
                                         ),
                                         child: Text(item['label']),
                                       ),

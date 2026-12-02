@@ -1,56 +1,129 @@
-import 'package:flutter/material.dart';
-// import 'package:novel_reader/screens/home/presentation/home_screen.dart';
 
-class AppSearchBar extends StatelessWidget {
+import 'package:flutter/material.dart';
+
+import '../theme/app_theme.dart';
+
+class AppSearchBar extends StatefulWidget {
   final String hintText;
 
   final double horizontalPadding;
   final double verticalPadding;
 
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
+
   const AppSearchBar({
     super.key,
     required this.hintText,
-     this.horizontalPadding = 16,
+    this.horizontalPadding = 16,
     this.verticalPadding = 10,
+    this.onChanged,
+    this.onSubmitted,
   });
 
   @override
+  State<AppSearchBar> createState() => _AppSearchBarState();
+}
+
+class _AppSearchBarState extends State<AppSearchBar> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  bool _hasText = false;
+
+  void _handleChanged(String value) {
+    setState(() {
+      _hasText = value.isNotEmpty;
+    });
+    widget.onChanged?.call(value);
+  }
+
+  void _clearSearch() {
+    _controller.clear();
+
+    setState(() {
+      _hasText = false;
+    });
+
+    widget.onChanged?.call('');
+  }
+
   Widget build(BuildContext context) {
     return Padding(
-      padding:  EdgeInsets.symmetric(
-        horizontal: horizontalPadding,
-        vertical: verticalPadding,
+      padding: EdgeInsets.symmetric(
+        horizontal: widget.horizontalPadding,
+        vertical: widget.verticalPadding,
       ),
       child: Container(
         height: 48,
         decoration: BoxDecoration(
-          color: const Color(0xFF241729),
-          borderRadius: BorderRadius.circular(30),
+          color: AppColors.surfaceInput.withValues(alpha: 0.92),
+          borderRadius: BorderRadius.circular(AppLayout.controlRadius),
           border: Border.all(
-            color: const Color(0xFF77467D),
-            
+            color: AppColors.borderMedium.withValues(alpha: 0.75),
+            width: 1,
           ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.26),
+              blurRadius: 14,
+              offset: const Offset(0, 5),
+            ),
+          ],
         ),
         child: TextField(
+          controller: _controller,
+          cursorColor: AppColors.accentBright,
+          textAlignVertical: TextAlignVertical.center,
+          textInputAction: TextInputAction.search,
+          onChanged: _handleChanged,
+          onSubmitted: widget.onSubmitted,
           style: const TextStyle(
-            color: Color(0xFFF5E7F4),
-            fontSize: 13,
+            color: AppColors.textPrimary,
+            fontSize: 13.5,
           ),
           decoration: InputDecoration(
-            hintText: hintText,
+            isDense: true,
+            hintText: widget.hintText,
             hintStyle: const TextStyle(
-              color: Color(0xFFBBA3C3),
-              fontSize: 12,
+              color: AppColors.textMuted,
+              fontSize: 13,
             ),
-            prefixIcon: const Icon(
-              Icons.search,
-              color: Color(0xFFE6C1EA),
-              size: 22,
+            prefixIcon: const Padding(
+              padding: EdgeInsets.only(left: 14, right: 10),
+              child: Icon(
+                Icons.search_rounded,
+                color: AppColors.accentBright,
+                size: 20,
+              ),
             ),
+            prefixIconConstraints: const BoxConstraints(
+              minWidth: 44,
+              minHeight: 48,
+            ),
+            suffixIcon: _hasText
+                ? IconButton(
+                    onPressed: _clearSearch,
+                    icon: const Icon(
+                      Icons.close_rounded,
+                      color: AppColors.textMuted,
+                      size: 18,
+                    ),
+                  )
+                : null,
             border: InputBorder.none,
-            contentPadding: const EdgeInsets.symmetric(
-              vertical: 14,
-            ),
+            contentPadding: const EdgeInsets.only(right: 16),
           ),
         ),
       ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:novel_reader/screens/main_screen.dart';
+import 'package:novel_reader/shared/theme/app_theme.dart';
 
 void main() {
   runApp(const NovelReaderApp());
@@ -15,10 +16,23 @@ class NovelReaderApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         brightness: Brightness.dark,
-        scaffoldBackgroundColor: const Color(0xFF0D0714),
+        scaffoldBackgroundColor: AppColors.background,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFFD77BE8),
+          seedColor: AppColors.accent,
           brightness: Brightness.dark,
+          surface: AppColors.surface,
+        ),
+        snackBarTheme: SnackBarThemeData(
+          backgroundColor: AppColors.surfaceElevated,
+          contentTextStyle: const TextStyle(
+            color: AppColors.textPrimary,
+            fontSize: 13,
+          ),
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: const BorderSide(color: AppColors.borderMedium),
+          ),
         ),
       ),
       home: const MainScreen(),

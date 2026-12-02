@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../shared/theme/app_theme.dart';
 import '../../data/models/book.dart';
 
 class BookListItem extends StatelessWidget {
@@ -31,15 +32,8 @@ class BookListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: const Color(0xFF160D1D),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: const Color(0xFF38243F),
-          width: 0.9,
-        ),
-      ),
+      padding: const EdgeInsets.all(13),
+      decoration: AppDecorations.card(radius: 18),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -58,24 +52,25 @@ class BookListItem extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          color: Color(0xFFF5E7F4),
-                          fontSize: 15,
-                          height: 1.05,
+                          color: AppColors.textPrimary,
+                          fontSize: 15.5,
+                          height: 1.25,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
+                    const SizedBox(width: 6),
                     _buildMoreButton(),
                   ],
                 ),
-                // const SizedBox(height: 4),
+                const SizedBox(height: 3),
                 Text(
                   book.author,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    color: Color(0xFFBBA3C3),
-                    fontSize: 12,
+                    color: AppColors.textSecondary,
+                    fontSize: 12.5,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -83,12 +78,26 @@ class BookListItem extends StatelessWidget {
                 const SizedBox(height: 12),
                 _buildProgress(),
                 const SizedBox(height: 9),
-                Text(
-                  _getLastReadLabel(),
-                  style: const TextStyle(
-                    color: Color(0xFF9D829F),
-                    fontSize: 10,
-                  ),
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.schedule_rounded,
+                      size: 12,
+                      color: AppColors.textMuted,
+                    ),
+                    const SizedBox(width: 5),
+                    Expanded(
+                      child: Text(
+                        _getLastReadLabel(),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: AppColors.textMuted,
+                          fontSize: 10.5,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -99,20 +108,36 @@ class BookListItem extends StatelessWidget {
   }
 
   Widget _buildCover() {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(9),
-      child: SizedBox(
-        width: 92,
-        height: 126,
-        child: book.coverUrl != null
-            ? Image.network(
-                book.coverUrl!,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) {
-                  return _buildCoverPlaceholder();
-                },
-              )
-            : _buildCoverPlaceholder(),
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(11),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.12),
+          width: 1,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.4),
+            blurRadius: 12,
+            offset: const Offset(0, 5),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: SizedBox(
+          width: 88,
+          height: 126,
+          child: book.coverUrl != null
+              ? Image.network(
+                  book.coverUrl!,
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    return _buildCoverPlaceholder();
+                  },
+                )
+              : _buildCoverPlaceholder(),
+        ),
       ),
     );
   }
@@ -124,18 +149,51 @@ class BookListItem extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Color(0xFF673D72),
-            Color(0xFF24132F),
-            Color(0xFF100817),
+            Color(0xFF251A2E),
+            Color(0xFF14121A),
+            Color(0xFF09090D),
           ],
         ),
       ),
-      child: const Center(
-        child: Icon(
-          Icons.auto_stories_rounded,
-          color: Color(0xFFDDA8E8),
-          size: 30,
-        ),
+      child: Stack(
+        children: [
+          Positioned(
+            top: -18,
+            right: -18,
+            child: Container(
+              width: 60,
+              height: 60,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    AppColors.accentBright.withValues(alpha: 0.16),
+                    Colors.transparent,
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Positioned.fill(
+            child: Container(
+              margin: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(
+                  color: AppColors.accentBright.withValues(alpha: 0.16),
+                  width: 0.8,
+                ),
+              ),
+            ),
+          ),
+          const Center(
+            child: Icon(
+              Icons.auto_stories_rounded,
+              color: AppColors.accentBright,
+              size: 28,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -147,42 +205,63 @@ class BookListItem extends StatelessWidget {
     switch (book.status) {
       case BookStatus.reading:
         label = 'Reading';
-        color = const Color(0xFFB77AE0);
+        color = AppColors.statusReading;
         break;
 
       case BookStatus.completed:
         label = 'Completed';
-        color = const Color(0xFF78C9A3);
+        color = AppColors.statusCompleted;
         break;
 
       case BookStatus.notStarted:
         label = 'Not Started';
-        color = const Color(0xFFC5A4D2);
+        color = AppColors.statusNotStarted;
         break;
     }
 
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: 9,
-        vertical: 5,
+        vertical: 4,
       ),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.12),
+        color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(20),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          color: color,
-          fontSize: 10,
-          fontWeight: FontWeight.w500,
+        border: Border.all(
+          color: color.withValues(alpha: 0.30),
+          width: 0.8,
         ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 6,
+            height: 6,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: color,
+            ),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: TextStyle(
+              color: color,
+              fontSize: 10.5,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
       ),
     );
   }
 
   Widget _buildProgress() {
-    final double progress = book.progress;
+    final double progress = book.progress.clamp(0.0, 1.0);
+    final Color barColor = book.status == BookStatus.completed
+        ? AppColors.statusCompleted
+        : AppColors.accentBright;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -193,15 +272,15 @@ class BookListItem extends StatelessWidget {
             Text(
               '${book.currentChapter} of ${book.totalChapters} chapters',
               style: const TextStyle(
-                color: Color(0xFFBBA3C3),
-                fontSize: 10,
+                color: AppColors.textSecondary,
+                fontSize: 10.5,
               ),
             ),
             Text(
               '${(progress * 100).round()}%',
-              style: const TextStyle(
-                color: Color(0xFFDDA8E8),
-                fontSize: 10,
+              style: TextStyle(
+                color: barColor,
+                fontSize: 10.5,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -211,12 +290,10 @@ class BookListItem extends StatelessWidget {
         ClipRRect(
           borderRadius: BorderRadius.circular(10),
           child: LinearProgressIndicator(
-            value: progress.clamp(0.0, 1.0),
-            minHeight: 5,
-            backgroundColor: const Color(0xFF38243F),
-            valueColor: const AlwaysStoppedAnimation<Color>(
-              Color(0xFFDDA8E8),
-            ),
+            value: progress,
+            minHeight: 5.5,
+            backgroundColor: const Color(0xFF1F1F28),
+            valueColor: AlwaysStoppedAnimation<Color>(barColor),
           ),
         ),
       ],
@@ -224,24 +301,36 @@ class BookListItem extends StatelessWidget {
   }
 
   Widget _buildMoreButton() {
-    return IconButton(
-      onPressed: () {
-        // We'll implement the book menu next.
-      },
-      style: IconButton.styleFrom(
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        minimumSize: const Size(24, 24),
+    return Container(
+      width: 26,
+      height: 26,
+      decoration: BoxDecoration(
+        color: AppColors.surfaceElevated.withValues(alpha: 0.75),
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: AppColors.borderSubtle,
+          width: 0.8,
+        ),
+      ),
+      child: IconButton(
+        onPressed: () {
+          // We'll implement the book menu next.
+        },
+        style: IconButton.styleFrom(
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          minimumSize: const Size(26, 26),
+          padding: EdgeInsets.zero,
+        ),
+        constraints: const BoxConstraints(
+          minWidth: 26,
+          minHeight: 26,
+        ),
         padding: EdgeInsets.zero,
-      ),
-      constraints: const BoxConstraints(
-        minWidth: 24,
-        minHeight: 24,
-      ),
-      padding: EdgeInsets.zero,
-      icon: const Icon(
-        Icons.arrow_forward_ios_rounded,
-        color: Color(0xFFBBA3C3),
-        size: 12,
+        icon: const Icon(
+          Icons.arrow_forward_ios_rounded,
+          color: AppColors.textSecondary,
+          size: 11,
+        ),
       ),
     );
   }

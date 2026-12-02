@@ -1,14 +1,22 @@
 import 'package:flutter/material.dart';
 
-class ContinueReadingSection extends StatelessWidget {
-  const ContinueReadingSection({super.key});
+import '../../../../shared/theme/app_theme.dart';
 
+class ContinueReadingSection extends StatefulWidget {
+  final String searchQuery;
+  const ContinueReadingSection({super.key, this.searchQuery = ''});
+
+  @override
+  State<ContinueReadingSection> createState() => _ContinueReadingSectionState();
+}
+
+class _ContinueReadingSectionState extends State<ContinueReadingSection> {
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: 16,
-        vertical: 14,
+        horizontal: AppLayout.horizontalPadding,
+        vertical: 10,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -17,110 +25,180 @@ class ContinueReadingSection extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Row(
+              Row(
                 children: [
-                  Icon(
-                    Icons.menu_book_rounded,
-                    color: Color(0xFFD77BE8),
-                    size: 22,
+                  Container(
+                    width: 30,
+                    height: 30,
+                    decoration: BoxDecoration(
+                      color: AppColors.accent.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(9),
+                      border: Border.all(
+                        color: AppColors.accent.withValues(alpha: 0.28),
+                      ),
+                    ),
+                    child: const Icon(
+                      Icons.menu_book_rounded,
+                      color: AppColors.accentBright,
+                      size: 16,
+                    ),
                   ),
-                  SizedBox(width: 8),
-                  Text(
+                  const SizedBox(width: 10),
+                  const Text(
                     'Continue Reading',
                     style: TextStyle(
-                      fontSize: 20,
+                      fontSize: 19,
+                      fontWeight: FontWeight.w600,
                       fontFamily: 'serif',
-                      color: Color(0xFFF5E7F4),
+                      color: AppColors.textPrimary,
+                      letterSpacing: 0.1,
                     ),
                   ),
                 ],
               ),
-              const Text(
-                'View All ›',
-                style: TextStyle(
-                  fontSize: 12,
-                  color: Color(0xFFDAB1E1),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 5,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceElevated.withValues(alpha: 0.72),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: AppColors.borderSubtle,
+                  ),
+                ),
+                child: const Text(
+                  'View All ›',
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.accentBright,
+                  ),
                 ),
               ),
             ],
           ),
 
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
 
           // BOOK CARD
           Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: const Color(0xFF241329),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: const Color(0xFF75457D),
-              ),
+            padding: const EdgeInsets.all(14),
+            decoration: AppDecorations.card(
+              elevated: true,
+              radius: 20,
+              borderColor: AppColors.borderMedium,
             ),
             child: Row(
               children: [
                 // Book cover
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  child: Image.asset(
-                    'assets/images/crimson_throne.png',
-                    width: 80,
-                    height: 110,
-                    fit: BoxFit.cover,
+                Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.16),
+                      width: 1,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.45),
+                        blurRadius: 14,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(11),
+                    child: Image.asset(
+                      'assets/images/crimson_throne.png',
+                      width: 82,
+                      height: 118,
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
 
-                const SizedBox(width: 14),
+                const SizedBox(width: 16),
 
                 // Book details
-                const Expanded(
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      const Text(
                         'The Crimson Throne',
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 17,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
                           fontFamily: 'serif',
-                          color: Color(0xFFF5E7F4),
+                          height: 1.2,
+                          color: AppColors.textPrimary,
                         ),
                       ),
-
-                      SizedBox(height: 12),
-
-                      Text(
-                        'Ch. 128 / 256',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Color(0xFFCCB1D1),
+                      const SizedBox(height: 10),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 9,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.accent.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(
+                            color: AppColors.accent.withValues(alpha: 0.24),
+                          ),
+                        ),
+                        child: const Text(
+                          'Ch. 128 / 256',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.textSecondary,
+                          ),
                         ),
                       ),
-
-                      SizedBox(height: 12),
-
+                      const SizedBox(height: 14),
                       Row(
                         children: [
                           Expanded(
-                            child: LinearProgressIndicator(
-                              value: 0.5,
-                              minHeight: 5,
-                              backgroundColor: Color(0xFF49304E),
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                Color(0xFFD77BE8),
-                              ),
-                              borderRadius: BorderRadius.all(
-                                Radius.circular(10),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(10),
+                              child: Stack(
+                                children: [
+                                  Container(
+                                    height: 6,
+                                    color: const Color(0xFF1F1F28),
+                                  ),
+                                  const FractionallySizedBox(
+                                    widthFactor: 0.5,
+                                    child: SizedBox(
+                                      height: 6,
+                                      child: DecoratedBox(
+                                        decoration: BoxDecoration(
+                                          gradient: LinearGradient(
+                                            colors: [
+                                              Color(0xFFC566E0),
+                                              AppColors.accentBright,
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ),
-                          SizedBox(width: 8),
-                          Text(
+                          const SizedBox(width: 10),
+                          const Text(
                             '50%',
                             style: TextStyle(
                               fontSize: 12,
-                              color: Color(0xFFF5E7F4),
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.accentBright,
                             ),
                           ),
                         ],
@@ -129,22 +207,38 @@ class ContinueReadingSection extends StatelessWidget {
                   ),
                 ),
 
-                const SizedBox(width: 10),
+                const SizedBox(width: 14),
 
                 // Continue reading button (UI only)
                 Container(
-                  width: 42,
-                  height: 42,
+                  width: 44,
+                  height: 44,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: const Color(0xFF633269),
-                    border: Border.all(
-                      color: const Color(0xFFD77BE8),
+                    gradient: const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        Color(0xFF9F4AC1),
+                        Color(0xFF5D2677),
+                      ],
                     ),
+                    border: Border.all(
+                      color: AppColors.accentBright.withValues(alpha: 0.55),
+                      width: 1,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.accent.withValues(alpha: 0.35),
+                        blurRadius: 16,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
                   ),
                   child: const Icon(
                     Icons.play_arrow_rounded,
                     color: Colors.white,
+                    size: 24,
                   ),
                 ),
               ],

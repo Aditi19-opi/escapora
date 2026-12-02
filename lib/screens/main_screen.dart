@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:novel_reader/screens/source/presentation/source_screen.dart';
 
@@ -15,7 +14,6 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
-
   int selectedIndex = 0;
 
   final List<Widget> screens = const [
@@ -38,7 +36,6 @@ class _MainScreenState extends State<MainScreen> {
         index: selectedIndex,
         children: screens,
       ),
-
       bottomNavigationBar: BottomNavigation(
         selectedIndex: selectedIndex,
         onItemSelected: onNavigationItemSelected,
