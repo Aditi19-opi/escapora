@@ -36,23 +36,23 @@ class _LibraryScreenState extends State<LibraryScreen> {
         child: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.only(bottom: 28),
-            child: ResponsiveContentContainer(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const ScreenHeader(
-                    title: 'Library',
-                    subtitle: 'Your personal collection of stories.',
-                  ),
-                  const SizedBox(height: 14),
-                  LibraryActions(
-                    onAddTap: () => _handleAppTap(context),
-                    onSearchChanged: _handleSearchChanged,
-                  ),
-                  const SizedBox(height: AppLayout.sectionSpacing),
-                   AllBooksSection(searchQuery: _searchQuery,),
-                ],
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const ScreenHeader(
+                  title: 'Library',
+                  subtitle: 'Your personal collection of stories.',
+                ),
+                const SizedBox(height: 14),
+                LibraryActions(
+                  onAddTap: () => _handleAppTap(context),
+                  onSearchChanged: _handleSearchChanged,
+                ),
+                const SizedBox(height: AppLayout.sectionSpacing),
+                AllBooksSection(
+                  searchQuery: _searchQuery,
+                ),
+              ],
             ),
           ),
         ),

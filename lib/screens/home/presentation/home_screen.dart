@@ -74,41 +74,42 @@ class _HomeScreenState extends State<HomeScreen> {
                       constraints: BoxConstraints(
                         minHeight: minHeight,
                       ),
-                      child: ResponsiveContentContainer(
-                        child: hasBooks
-                            ? Column(
+                      child: hasBooks
+                          ? Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                HomeHeader(hasBooks: hasBooks),
+                                AppSearchBar(
+                                  hintText:
+                                      'Search novels, authors, or sources...',
+                                  horizontalPadding:
+                                      AppLayout.horizontalPadding,
+                                  verticalPadding: 8,
+                                  onChanged: _handleSearchChanged,
+                                ),
+                                SizedBox(height: 10),
+                                ContinueReadingSection(
+                                  searchQuery: _searchQuery,
+                                ),
+                                SizedBox(height: 8),
+                                RecentUpdatesSection(
+                                  searchQuery: _searchQuery,
+                                ),
+                              ],
+                            )
+                          : const IntrinsicHeight(
+                              child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
                                   HomeHeader(hasBooks: hasBooks),
-                                  AppSearchBar(
-                                    hintText:
-                                        'Search novels, authors, or sources...',
-                                    horizontalPadding:
-                                        AppLayout.horizontalPadding,
-                                    verticalPadding: 8,
-                                    onChanged: _handleSearchChanged,
-                                  ),
-                                  SizedBox(height: 10),
-                                  ContinueReadingSection(searchQuery: _searchQuery,),
-                                  SizedBox(height: 8),
-                                  RecentUpdatesSection(searchQuery: _searchQuery,),
-                                ],
-                              )
-                            : const IntrinsicHeight(
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    HomeHeader(hasBooks: hasBooks),
-                                    Expanded(
-                                      child: Center(
-                                        child: AppEmptyState(),
-                                      ),
+                                  Expanded(
+                                    child: Center(
+                                      child: AppEmptyState(),
                                     ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
-                      ),
+                            ),
                     ),
                   );
                 },

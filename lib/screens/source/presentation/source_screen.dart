@@ -36,25 +36,23 @@ class SourceScreen extends StatelessWidget {
         child: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.only(bottom: 28),
-            child: ResponsiveContentContainer(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const ScreenHeader(
-                    title: 'Source',
-                    subtitle: 'Explore and read from your favourite sources.',
-                  ),
-                  const SizedBox(height: 14),
-                  SourceActions(onAddTap: () => _handleAppTap(context)),
-                  const SizedBox(height: AppLayout.sectionSpacing),
-                  AllSourcesSection(
-                    sources: sampleSources,
-                    onSourceTap: (source) {
-                      _handleSourceTap(context, source);
-                    },
-                  ),
-                ],
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const ScreenHeader(
+                  title: 'Source',
+                  subtitle: 'Explore and read from your favourite sources.',
+                ),
+                const SizedBox(height: 14),
+                SourceActions(onAddTap: () => _handleAppTap(context)),
+                const SizedBox(height: AppLayout.sectionSpacing),
+                AllSourcesSection(
+                  sources: sampleSources,
+                  onSourceTap: (source) {
+                    _handleSourceTap(context, source);
+                  },
+                ),
+              ],
             ),
           ),
         ),
