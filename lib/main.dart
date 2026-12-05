@@ -1,9 +1,15 @@
+import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:novel_reader/database/app_database.dart';
 import 'package:novel_reader/screens/main_screen.dart';
 import 'package:novel_reader/shared/theme/app_theme.dart';
 
 void main() {
-  runApp(const NovelReaderApp());
+  runApp(Provider<AppDatabase>(
+      create: (_) => AppDatabase(),
+      dispose: (_, database) => database.close(),
+      child: NovelReaderApp()));
 }
 
 class NovelReaderApp extends StatelessWidget {

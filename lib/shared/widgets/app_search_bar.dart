@@ -58,7 +58,8 @@ class _AppSearchBarState extends State<AppSearchBar> {
 
     widget.onChanged?.call('');
   }
-
+  
+  @override
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(
