@@ -6,10 +6,29 @@ import 'package:novel_reader/screens/main_screen.dart';
 import 'package:novel_reader/shared/theme/app_theme.dart';
 
 void main() {
-  runApp(Provider<AppDatabase>(
-      create: (_) => AppDatabase(),
+  runApp(
+    Provider<AppDatabase>(
+      lazy: false,
+      create: (_) {
+        try {
+          debugPrint('Creating AppDatabase...');
+
+          final database = AppDatabase();
+
+          debugPrint('AppDatabase created successfully!');
+
+          return database;
+        } catch (error, stackTrace) {
+          debugPrint('APP DATABASE CREATION FAILED: $error');
+          debugPrintStack(stackTrace: stackTrace);
+
+          rethrow;
+        }
+      },
       dispose: (_, database) => database.close(),
-      child: NovelReaderApp()));
+      child: const NovelReaderApp(),
+    ),
+  );
 }
 
 class NovelReaderApp extends StatelessWidget {

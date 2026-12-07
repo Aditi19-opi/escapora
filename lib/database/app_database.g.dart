@@ -1153,6 +1153,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $ReadingProgressTable(this);
   late final $ReadingSessionsTable readingSessions =
       $ReadingSessionsTable(this);
+  late final BooksDao booksDao = BooksDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
