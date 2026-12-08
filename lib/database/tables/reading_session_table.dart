@@ -8,7 +8,7 @@ class ReadingSessions extends Table {
 
   // Which book was being read?
   IntColumn get bookLocalId =>
-      integer().references(Books, #localId)();
+      integer().references(Books, #localId, onDelete: KeyAction.cascade)();
 
   // Internal timestamps
   DateTimeColumn get startedAt => dateTime()();

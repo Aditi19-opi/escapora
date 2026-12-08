@@ -7,14 +7,18 @@ part 'books_dao.g.dart';
 
 @DriftAccessor(tables: [Books])
 class BooksDao extends DatabaseAccessor<AppDatabase> with _$BooksDaoMixin {
-  BooksDao(AppDatabase db) : super(db);
+  BooksDao(super.db);
 
   Future<int> insertBook(BooksCompanion book) {
     return into(books).insert(book);
   }
 
-  Future<List<Book>> getALlBooks() {
+  Future<List<Book>> getAllBooks() {
     return select(books).get();
+  }
+
+  Stream<List<Book>> watchAllBooks() {
+    return select(books).watch();
   }
 
   Future<int> updateBookTitle(int localId, String newTitle) {

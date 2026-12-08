@@ -8,7 +8,7 @@ class ReadingProgress extends Table {
 
   // Connects progress to a book
   IntColumn get bookLocalId =>
-      integer().references(Books, #localId)();
+      integer().references(Books, #localId, onDelete: KeyAction.cascade)();
 
   // Reading information
   TextColumn get status =>

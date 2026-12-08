@@ -541,8 +541,8 @@ class $ReadingProgressTable extends ReadingProgress
       'book_local_id', aliasedName, false,
       type: DriftSqlType.int,
       requiredDuringInsert: true,
-      defaultConstraints:
-          GeneratedColumn.constraintIsAlways('REFERENCES books (local_id)'));
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES books (local_id) ON DELETE CASCADE'));
   static const VerificationMeta _statusMeta = const VerificationMeta('status');
   @override
   late final GeneratedColumn<String> status = GeneratedColumn<String>(
@@ -897,8 +897,8 @@ class $ReadingSessionsTable extends ReadingSessions
       'book_local_id', aliasedName, false,
       type: DriftSqlType.int,
       requiredDuringInsert: true,
-      defaultConstraints:
-          GeneratedColumn.constraintIsAlways('REFERENCES books (local_id)'));
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES books (local_id) ON DELETE CASCADE'));
   static const VerificationMeta _startedAtMeta =
       const VerificationMeta('startedAt');
   @override
@@ -1154,12 +1154,32 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ReadingSessionsTable readingSessions =
       $ReadingSessionsTable(this);
   late final BooksDao booksDao = BooksDao(this as AppDatabase);
+  late final ReadingDao readingDao = ReadingDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities =>
       [books, readingProgress, readingSessions];
+  @override
+  StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules(
+        [
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('books',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
+              TableUpdate('reading_progress', kind: UpdateKind.delete),
+            ],
+          ),
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('books',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
+              TableUpdate('reading_sessions', kind: UpdateKind.delete),
+            ],
+          ),
+        ],
+      );
 }
 
 typedef $$BooksTableCreateCompanionBuilder = BooksCompanion Function({
