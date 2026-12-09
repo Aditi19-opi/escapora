@@ -2,10 +2,11 @@ import 'package:drift/drift.dart';
 
 import '../app_database.dart';
 import '../tables/books_table.dart';
-
+import '../tables/reading_progress_table.dart';
+import 'package:novel_reader/books/data/models/book_with_progress_row.dart';
 part 'books_dao.g.dart';
 
-@DriftAccessor(tables: [Books])
+@DriftAccessor(tables: [Books, ReadingProgress])
 class BooksDao extends DatabaseAccessor<AppDatabase> with _$BooksDaoMixin {
   BooksDao(super.db);
 
@@ -30,7 +31,52 @@ class BooksDao extends DatabaseAccessor<AppDatabase> with _$BooksDaoMixin {
   }
 
   Future<int> deleteBook(int localId) {
-  return (delete(books)..where((book) => book.localId.equals(localId)))
-      .go();
-}
+    return (delete(books)..where((book) => book.localId.equals(localId))).go();
+  }
+
+  Future<List<BookWithProgressRow>> getBooksWithProgress() async {
+    final results = await select(books).join([
+      innerJoin(
+        readingProgress,
+        readingProgress.bookLocalId.equalsExp(books.localId),
+      ),
+    ]).get();
+
+    return results.map((result) {
+      return BookWithProgressRow(
+        book: result.readTable(books),
+        progress: result.readTable(readingProgress),
+      );
+    }).toList();
+  }
+
+  Stream<List<BookWithProgressRow>> watchBooksWithProgress() {
+    final query = select(books).join([
+      innerJoin(
+        readingProgress,
+        readingProgress.bookLocalId.equalsExp(books.localId),
+      ),
+    ]);
+
+    return query.watch().map((results) {
+      return results.map((result) {
+        return BookWithProgressRow(
+          book: result.readTable(books),
+          progress: result.readTable(readingProgress),
+        );
+      }).toList();
+    });
+  }
+
+  Future<void> testJoinedQuery() async {
+    final results = await getBooksWithProgress();
+
+    for (final result in results) {
+      final book = result.book;
+      final progress = result.progress;
+
+      print('Book: ${book.title}');
+      print('Chapter: ${progress.currentChapter}');
+    }
+  }
 }
