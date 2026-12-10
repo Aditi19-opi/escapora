@@ -33,4 +33,10 @@ class ReadingDao extends DatabaseAccessor<AppDatabase> with _$ReadingDaoMixin {
           ..where((session) => session.bookLocalId.equals(bookLocalId)))
         .get();
   }
+
+  Future<ReadingProgressData?> getProgressForBook(int bookLocalId) {
+    return (select(readingProgress)
+          ..where((progress) => progress.bookLocalId.equals(bookLocalId)))
+        .getSingleOrNull();
+  }
 }

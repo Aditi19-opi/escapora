@@ -34,6 +34,17 @@ class BooksDao extends DatabaseAccessor<AppDatabase> with _$BooksDaoMixin {
     return (delete(books)..where((book) => book.localId.equals(localId))).go();
   }
 
+  Future<int> deleteBookBySource({
+    required String sourceId,
+    required String bookId,
+  }) {
+    return (delete(books)
+          ..where(
+            (book) => book.sourceId.equals(sourceId) & book.id.equals(bookId),
+          ))
+        .go();
+  }
+
   Future<List<BookWithProgressRow>> getBooksWithProgress() async {
     final results = await select(books).join([
       innerJoin(
@@ -78,5 +89,30 @@ class BooksDao extends DatabaseAccessor<AppDatabase> with _$BooksDaoMixin {
       print('Book: ${book.title}');
       print('Chapter: ${progress.currentChapter}');
     }
+  }
+
+  Future<Book?> getBookBySource({
+    required String sourceId,
+    required String bookId,
+  }) {
+    return (select(books)
+          ..where(
+            (book) => book.sourceId.equals(sourceId) & book.id.equals(bookId),
+          ))
+        .getSingleOrNull();
+  }
+
+  Future<int> updateBookMetadata({
+    required int localId,
+    required BooksCompanion book,
+  }) {
+    return (update(books)..where((row) => row.localId.equals(localId)))
+        .write(book);
+  }
+
+  Future<ReadingProgressData?> getProgressForBook(int bookLocalId) {
+    return (select(readingProgress)
+          ..where((progress) => progress.bookLocalId.equals(bookLocalId)))
+        .getSingleOrNull();
   }
 }
